@@ -1,0 +1,352 @@
+// Pack « Synthèse de cycles » : fermer un cycle, carboné ou hétérocyclique, aromatique ou non.
+// Rédigées de mémoire : conditions typiques et références à vérifier.
+const V = (s) => s + ' (à vérifier)';
+const HEXANEDIONE = 'CC(=O)CCC(C)=O';
+const METHYLCYCLOPENTENONE = 'CC1=CC(=O)CC1';
+const CONIA_ENOL = 'CCOC(=O)C(CCCC#C)=C(C)O';
+const CYCLOHEXENONE = 'O=C1CCCC=C1';
+const BICYCLOBUTANE = 'O=C1CCCC2CC(C)(C)C12';
+const NITRONE = 'C[N+](=Cc1ccccc1)[O-]';
+const ISOXAZOLIDINE = 'CN1OC(CO)CC1c1ccccc1';
+const SECOACIDE = 'OCCCCCCCCCCCC(O)=O';
+const MACROLACTONE = 'O=C1CCCCCCCCCCCO1';
+const AMINOCETONE = 'NCCCCC(C)=O';
+const METHYLPIPERIDINE = 'CC1CCCCN1';
+const CHLOROMALONATE = 'COC(=O)[C-](Cl)C(=O)OC';
+const ENOLATE_MIRC = 'CC([O-])=CCC(Cl)(C(=O)OC)C(=O)OC';
+const CYCLOPROPANE_MIRC = 'CC(=O)CC1CC1(C(=O)OC)C(=O)OC';
+const CYCLOHEXADIENE = '[2H]C1C=CCC=C1';
+const QUINONE = 'O=C1C=CC(=O)C=C1';
+const FURFURYL = 'OCc1ccco1';
+const PYRANONE = 'OC1C=CC(=O)CO1';
+const ENEDIYNE = 'C#CC=CC#C';
+const HYDROXYENONE = 'OCCCC=CC(C)=O';
+const THF_OXA = 'CC(=O)CC1CCCO1';
+
+export default [
+  {
+    id: 'aldol-intra', name: 'Aldolisation intramoléculaire des dicétones', aka: ['aldol intramoléculaire', 'cyclisation aldolique', 'crotonisation'], cat: 'cycle',
+    tags: ['cycle', 'énolate', 'C–C', 'énone'], from: ['dicarbonyle', 'cetone'], to: ['enone', 'cetone'],
+    scheme: { reactants: [HEXANEDIONE], products: [METHYLCYCLOPENTENONE, 'O'], over: ['NaOH ou KOH dil.'], under: ['EtOH/H₂O, t.a. → Δ'] },
+    cond: {
+      reactifs: 'Dicétone 1 éq., base : NaOH ou KOH dilué 0,1–1 éq., ou pyrrolidine/AcOH (voie énamine), ou acide (TsOH, HCl) ; dilution modérée, la réaction étant intramoléculaire',
+      solvant: 'EtOH/H₂O, MeOH ou toluène', temperature: 't.a. pour l’aldol ; reflux pour la déshydratation', duree: '1 à 12 h', atmosphere: 'N₂',
+      traitement: 'Neutralisation, extraction, distillation ou chromatographie', rendement: '60–90 %',
+    },
+    mech: [
+      { t: 'Formation de l’énolate', mols: ['[OH-]', '[2H]CC(=O)CCC(C)=O'], arrows: ['0.0>1.0', '1.0-1>1.1-2', '1.2-3>1.3'], txt: 'La base arrache un H en α de l’un des deux carbonyles. Les deux énolates possibles ne mènent pas au même cycle : c’est la taille du cycle formé qui décide du produit, pas l’acidité.' },
+      { t: 'Attaque intramoléculaire', mols: ['C=C([O-])CCC(C)=O'], arrows: ['0.0-1>0.0+0.5', '0.5-7>0.7'], txt: 'Le carbone de l’énolate attaque l’autre carbonyle : la chaîne se referme à cinq chaînons (comptage : les deux carbones du C=C naissant et les trois qui les relient). L’aldolisation est réversible, donc seul le cycle favorable survit.' },
+      { t: 'Déshydratation (crotonisation)', mols: ['t:β-hydroxycétone cyclique', '>>', METHYLCYCLOPENTENONE, 'O'], txt: 'La perte d’eau par E1cB conjugue la double liaison au carbonyle : l’énone, plus stable, rend l’ensemble irréversible et tire la réaction.' },
+    ],
+    stereo: 'L’aldol initial crée des centres qui disparaissent en grande partie à la déshydratation. Les versions asymétriques passent par l’énamine d’un acide aminé (proline) : c’est le principe de la réaction de Hajos-Parrish, qui désymétrise une trione en cétone bicyclique énantioenrichie.',
+    select: 'Règle de taille : une 1,4-dicétone donne un cyclopenténone, une 1,5-dicétone un cyclohexénone, une 1,6-dicétone un cyclohexénone également (par l’autre énolate). Les cycles à 5 et 6 l’emportent toujours sur les cycles à 3, 4 ou 7, même quand l’énolate correspondant est plus accessible. Au-delà de 7 chaînons, la réaction intermoléculaire (polymérisation) domine, sauf à très haute dilution.',
+    compat: { ok: 'Arènes, éthers, halogénures d’aryle', ko: 'Esters (condensation de Claisen concurrente), aldéhydes supplémentaires, groupes sensibles aux bases' },
+    data: ['L’annélation de Robinson est une addition de Michael suivie exactement de cette cyclisation', 'La vitesse de fermeture suit l’ordre 5 > 6 ≫ 7 > 4 ≫ 3 pour les aldolisations'],
+    analogues: ['aldol', 'robinson', 'knoevenagel', 'dieckmann-note', 'conia-ene'],
+    appli: 'Cyclopenténones et cyclohexénones de parfumerie (jasmonoïdes), annélations en synthèse de terpènes, formation du cycle D des stéroïdes.',
+    pieges: ['Choisir le mauvais énolate sur le papier : raisonner par la taille du cycle', 'S’arrêter à l’aldol sans déshydrater (ou l’inverse, si l’aldol est le produit voulu)', 'Condensation intermoléculaire si la concentration est trop forte'],
+    conf: 'haute', ref: V('Clayden, Greeves, Warren, Organic Chemistry, 2ᵉ éd., chap. 26'),
+  },
+  {
+    id: 'dieckmann-note', name: 'Cyclisation de Dieckmann', aka: ['Dieckmann', 'Claisen intramoléculaire', 'β-cétoester cyclique'], cat: 'cycle',
+    tags: ['cycle', 'ester', 'β-cétoester', 'haute dilution'], from: ['ester'], to: ['dicarbonyle', 'cetone'],
+    scheme: { reactants: ['CCOC(=O)CCCCCC(=O)OCC'], products: ['CCOC(=O)C1CCCCC1=O', 'CCO'], over: ['NaOEt (1 éq.)'], under: ['EtOH ou toluène, reflux'] },
+    cond: {
+      reactifs: 'Diester 1 éq., alcoolate correspondant à l’ester 1–1,2 éq. (NaOEt pour un ester éthylique), ou NaH, KH, LDA, tBuOK ; addition lente du diester pour les cycles de plus de six chaînons',
+      solvant: 'EtOH, toluène ou THF anhydre ; haute dilution (0,01 M) au-delà de six chaînons', temperature: 'Reflux', duree: '2 à 12 h', atmosphere: 'N₂, anhydre',
+      traitement: 'Acidification (AcOH ou HCl dilué) : le β-cétoester, acide, est d’abord déprotoné puis libéré ; extraction, distillation', rendement: '60–90 % (cycles à 5 et 6)',
+    },
+    mech: [
+      { t: 'Énolate d’ester', mols: ['CC[O-]', '[2H]CC(=O)OCC'], arrows: ['0.2>1.0', '1.0-1>1.1-2', '1.2-3>1.3'], txt: 'L’alcoolate arrache un H en α d’un ester (pKa ≈ 25) : la concentration en énolate est faible mais suffisante, car la suite est irréversible.' },
+      { t: 'Attaque sur le second ester', mols: ['CCOC(=O)CCCC[CH-]C(=O)OCC'], arrows: ['0.9>0.3', '0.3-4>0.4'], txt: 'Le carbanion attaque le carbonyle de l’autre ester, par voie intramoléculaire : intermédiaire tétraédrique cyclique.' },
+      { t: 'Expulsion de l’alcoolate', mols: ['t:alcoolate tétraédrique cyclique', '>>', 'CCOC(=O)C1CCCCC1=O', 'CC[O-]'], txt: 'L’éthanolate part : β-cétoester cyclique. C’est sa déprotonation finale (il est bien plus acide que l’ester de départ) qui consomme l’équivalent de base et rend la réaction irréversible.' },
+      { t: 'Décarboxylation éventuelle', mols: ['t:β-cétoester cyclique', '>>', 't:cétone cyclique', 'O=C=O'], txt: 'Saponification puis chauffage (ou Krapcho, LiCl/DMSO) retirent l’ester : on obtient alors la cétone cyclique simple.' },
+    ],
+    stereo: 'Aucun centre créé si le cycle est symétrique. Un diester dissymétrique donne deux β-cétoesters possibles : c’est l’ester le plus électrophile qui est attaqué, et le C–H le plus acide qui est déprotoné en fin de réaction (contrôle thermodynamique, l’étape acide-base finale sélectionnant le produit).',
+    select: 'Cycles à 5 et 6 chaînons excellents, 7 moyen, au-delà il faut la haute dilution (et la condensation acyloïne devient préférable). La version mixte avec deux esters différents donne des mélanges, sauf si l’un n’a pas de H en α.',
+    compat: { ok: 'Arènes, éthers, alcènes isolés, amines tertiaires', ko: 'Cétones et aldéhydes (aldolisation), alcools et protons acides, halogénures sensibles' },
+    data: ['Un équivalent de base au minimum, consommé par le produit', 'Variante azotée : condensation de Thorpe-Ziegler sur les dinitriles'],
+    analogues: ['claisen-condensation', 'thorpe-ziegler', 'acyloine', 'aldol-intra', 'malonique'],
+    appli: 'Cyclohexanones et cyclopentanones 2-substituées, précurseurs d’annélations, cycles des terpènes et des alcaloïdes.',
+    pieges: ['Mélanger l’alcoolate et l’ester (transestérification) : les accorder', 'Oublier qu’un équivalent de base est consommé', 'Condensation intermoléculaire sans dilution'],
+    conf: 'haute', ref: V('Schaefer, Bloomfield, Org. React. 1967, 15, 1'),
+  },
+  {
+    id: 'conia-ene', name: 'Cyclisation Conia-ène', aka: ['Conia-ène', 'carbocyclisation', 'catalyse à l’or'], cat: 'cycle',
+    tags: ['cycle', 'alcyne', 'or', '5-exo-dig'], from: ['dicarbonyle', 'alcyne'], to: ['cetone', 'alcene'],
+    scheme: { reactants: ['CCOC(=O)C(C)(CCCC#C)C(C)=O'], products: ['CCOC(=O)C1(C(C)=O)CCCC1=C'], over: ['AuCl(PPh₃)/AgOTf 2 mol %'], under: ['CH₂Cl₂ ou toluène, t.a.'] },
+    cond: {
+      reactifs: 'β-Cétoester (ou 1,3-dicétone) portant un alcyne au bout d’une chaîne 1 éq.', catalyseur: 'Au(I) cationique (Ph₃PAuCl + AgOTf, ou Ph₃PAuNTf₂) 1–5 mol % ; ou Zn(OTf)₂, In(OTf)₃, Pd, Cu ; version thermique classique : 250–350 °C sans catalyseur',
+      solvant: 'CH₂Cl₂, dichloroéthane ou toluène', temperature: 't.a. à 80 °C (or) ; 250–350 °C (thermique)', duree: '30 min à 12 h', atmosphere: 'N₂, à l’abri de la lumière (sels d’argent)',
+      traitement: 'Filtration sur silice (élimine l’or), chromatographie', rendement: '70–95 %',
+    },
+    mech: [
+      { t: 'Activation de l’alcyne', mols: ['t:substrat', 't:Au(I)⁺', '>>', 't:complexe π alcyne–or'], txt: 'L’or(I), acide de Lewis « mou », se lie à la triple liaison plutôt qu’au carbonyle : l’alcyne devient électrophile, alors qu’il était nucléophile.' },
+      { t: 'Attaque de l’énol', mols: [CONIA_ENOL], arrows: ['0.5-11>0.5+0.9', '0.9-10>0.10', '0.13>0.11-13'], txt: 'L’énol du β-cétoester attaque le carbone interne de l’alcyne : fermeture 5-exo-dig (le carbone terminal reste hors du cycle). L’oxygène de l’énol reforme le carbonyle.' },
+      { t: 'Protodéauration', mols: ['t:vinyl-or', '>>', 't:alcène exocyclique', 't:Au(I)⁺'], txt: 'Le vinyl-or capte un proton (celui libéré par l’énol) : l’alcène exocyclique apparaît et le catalyseur est régénéré.' },
+    ],
+    stereo: 'Le carbone quaternaire créé n’est stéréogène que si les deux substituants du dicarbonyle diffèrent. Les versions énantiosélectives emploient des ligands bis-phosphine d’or ou une catalyse combinée or/amine chirale.',
+    select: 'Règles de Baldwin : 5-exo-dig et 6-exo-dig sont permises et rapides, 5-endo-dig l’est aussi avec un métal π-acide (contrairement au cas des alcènes). La voie thermique exige 300 °C et donne souvent l’autre régiochimie : la catalyse à l’or a transformé une réaction de laboratoire difficile en méthode douce.',
+    compat: { ok: 'Esters, éthers silylés, halogénures, alcènes isolés', ko: 'Alcools et amines libres (cyclisation concurrente sur l’alcyne), thiols (empoisonnent l’or)' },
+    data: ['L’or(I) est le meilleur acide de Lewis « carbophile » connu pour les alcynes', 'Un alcyne terminal donne un alcène exocyclique ; un alcyne interne, un alcène trisubstitué'],
+    analogues: ['aldol-intra', 'michael', 'enolate-alkylation', 'oxa-michael', 'nazarov'],
+    appli: 'Cyclopentanes et cyclohexanes à centre quaternaire en synthèse de terpènes, cascades de cyclisation en chimie médicinale.',
+    pieges: ['Sels d’argent photosensibles : préparer le catalyseur au moment de l’emploi', 'Isomérisation de l’alcène exocyclique en endocyclique en milieu acide', 'Alcools libres qui cyclisent en éther d’énol'],
+    conf: 'moyenne', ref: V('Conia, Le Perchec, Synthesis 1975, 1 ; Toste, J. Am. Chem. Soc. 2004, 126, 4526'),
+  },
+  {
+    id: 'cyclobutane-22', name: 'Cyclobutanes par photocycloaddition [2+2]', aka: ['[2+2] photochimique', 'énone-alcène', 'règle des cinq'], cat: 'cycle',
+    tags: ['cycle', 'photochimie', 'cyclobutane', 'diradical'], from: ['enone', 'alcene'], to: ['cetone', 'alcane'],
+    scheme: { reactants: [CYCLOHEXENONE, 'CC(C)=C'], products: [BICYCLOBUTANE], over: ['hν (> 300 nm)'], under: ['CH₂Cl₂ ou MeCN, −20 °C → t.a.'] },
+    cond: {
+      reactifs: 'Énone 1 éq., alcène 5–20 éq. (ou intramoléculaire, et alors équimolaire) ; sensibilisateur (acétophénone, benzophénone) si l’énone ne croise pas bien vers le triplet',
+      solvant: 'CH₂Cl₂, MeCN, benzène ou l’alcène lui-même ; solution dégazée', temperature: '−78 °C à t.a.', duree: '1 à 24 h d’irradiation', atmosphere: 'N₂ ou Ar, dégazé (l’oxygène éteint les triplets)',
+      traitement: 'Évaporation, chromatographie ; suivre la conversion, une irradiation prolongée dégrade le produit', rendement: '40–90 %',
+    },
+    mech: [
+      { t: 'Excitation et croisement intersystème', mols: [CYCLOHEXENONE, 't:hν', '>>', 't:énone à l’état triplet (diradical 1,2)'], txt: 'L’énone absorbe (n → π*), puis croise vers l’état triplet, dont la durée de vie permet une réaction bimoléculaire. La double liaison excitée se comporte comme un diradical.' },
+      { t: 'Complexe et première liaison', mols: ['t:énone triplet', 'CC(C)=C', '>>', 't:diradical 1,4'], txt: 'Un carbone de l’énone excitée s’additionne sur l’alcène : diradical 1,4. C’est l’orientation de cette première liaison qui fixe la régiochimie (tête-à-queue ou tête-à-tête), gouvernée par la stabilité des deux radicaux.' },
+      { t: 'Fermeture du cyclobutane', mols: ['t:diradical 1,4', '>>', BICYCLOBUTANE], txt: 'Après inversion de spin, les deux radicaux se couplent : cyclobutane. Le diradical peut aussi se fragmenter en revenant aux réactifs, ce qui explique les conversions incomplètes.' },
+    ],
+    stereo: 'Le diradical triplet vit assez longtemps pour tourner : la géométrie de l’alcène n’est pas conservée, contrairement à une cycloaddition concertée. En intramoléculaire, la jonction est en revanche imposée par la chaîne, et le cis-bicyclo[n.2.0] est obtenu proprement.',
+    select: 'Intramoléculaire, la « règle des cinq » : la première liaison se forme de préférence vers un cycle à cinq chaînons, ce qui fixe le squelette (bicyclo[3.2.0] à partir d’un 1,5-diène). Intermoléculaire : régiochimie tête-à-queue avec les alcènes riches. Les alcènes isolés simples ne réagissent pas entre eux : il faut un chromophore (énone, aromatique) ou un photocatalyseur par transfert d’énergie.',
+    compat: { ok: 'Esters, éthers, halogénures, alcools', ko: 'Diènes conjugués (désactivent le triplet), autres chromophores absorbants, oxygène' },
+    data: ['Tension du cyclobutane ≈ 110 kJ/mol : le produit est un réservoir d’énergie, exploité par les fragmentations (de Mayo, rétro-[2+2])', 'Verre Pyrex : coupe sous 300 nm ; quartz : laisse passer l’UV lointain'],
+    analogues: ['paterno-buchi', 'norrish', 'diels-alder', 'de-mayo', 'cyclisation-radicalaire'],
+    appli: 'Cyclobutanes de produits naturels, squelettes contraints en chimie médicinale, étape clé de la synthèse du cubane, photochimie en flux.',
+    pieges: ['Ne pas dégazer : réaction inhibée par O₂', 'Photodégradation du produit si l’irradiation est trop longue', 'Attendre une stéréospécificité : le passage par un triplet l’interdit'],
+    conf: 'haute', ref: V('Crimmins, Chem. Rev. 1988, 88, 1453'),
+  },
+  {
+    id: 'cycloaddition-13', name: 'Cycloadditions 1,3-dipolaires (nitrones, oxydes de nitrile)', aka: ['dipolaire-1,3', 'Huisgen', 'isoxazolidine', 'isoxazoline'], cat: 'cycle',
+    tags: ['cycle', 'hétérocycle', 'concerté', 'dipôle'], from: ['alcene', 'amine'], to: ['ether', 'amine'],
+    scheme: { reactants: [NITRONE, 'C=CCO'], products: [ISOXAZOLIDINE], over: ['toluène'], under: ['80–110 °C'] },
+    cond: {
+      reactifs: 'Dipôle 1 éq. (nitrone préformée, ou oxyde de nitrile engendré in situ à partir d’un chlorure d’hydroximoyle + Et₃N, ou d’un nitroalcane + PhNCO), dipolarophile 1–3 éq. ; acide de Lewis chiral (Cu-BOX, Mg-BOX) pour la version asymétrique',
+      solvant: 'Toluène, CH₂Cl₂ ou eau (la réaction est accélérée dans l’eau)', temperature: 't.a. à 110 °C', duree: '2 à 48 h', atmosphere: 'N₂',
+      traitement: 'Évaporation, chromatographie', rendement: '60–95 %',
+    },
+    mech: [
+      { t: 'Cycloaddition concertée', mols: [NITRONE, 'C=CCO'], arrows: ['0.9>0.9+1.1', '1.0-1>1.0+0.2', '0.1-2>0.1'], txt: 'Les trois paires d’électrons se déplacent en même temps par un état de transition cyclique à cinq centres : l’oxygène du dipôle et son carbone se lient aux deux extrémités de l’alcène. Quatre électrons π du dipôle et deux de l’alcène : une cycloaddition [3+2] permise thermiquement.' },
+      { t: 'Isoxazolidine', mols: [ISOXAZOLIDINE], txt: 'Le cycle à cinq chaînons contient la liaison N–O, point faible exploitable ensuite.' },
+      { t: 'Coupure de la liaison N–O', mols: [ISOXAZOLIDINE, 't:Zn/AcOH, H₂/Ni ou SmI₂', '>>', 't:1,3-aminoalcool'], txt: 'Une réduction douce ouvre le cycle : l’isoxazolidine est en réalité un 1,3-aminoalcool masqué, et l’isoxazoline (issue d’un oxyde de nitrile) une β-hydroxycétone masquée.' },
+    ],
+    stereo: 'Suprafaciale sur les deux partenaires : la géométrie de l’alcène est intégralement conservée dans le cycle (cis reste cis), à la différence du [2+2] photochimique. L’approche endo ou exo fixe la relation entre le substituant du dipôle et celui du dipolarophile ; un acide de Lewis chiral contrôle la face.',
+    select: 'Régiochimie gouvernée par les orbitales frontières : avec un dipolarophile pauvre en électrons, c’est la HO du dipôle qui commande (produit 5-substitué, majoritaire) ; avec un alcène riche, l’autre régiochimie peut apparaître. Dipôles courants : nitrone (isoxazolidine), oxyde de nitrile (isoxazoline), azoture (triazole, voir CuAAC), diazo (pyrazoline), ylure d’azométhine (pyrrolidine), ylure de carbonyle (tétrahydrofurane).',
+    compat: { ok: 'Esters, éthers, alcools, halogénures, hétérocycles', ko: 'Alcènes supplémentaires activés, nucléophiles forts (ouvrent le dipôle), substrats thermosensibles' },
+    data: ['Les oxydes de nitrile dimérisent en furoxanes s’ils ne sont pas piégés : les former in situ', 'L’isoxazoline réduite (H₂/Ni de Raney, B(OH)₃) donne une β-hydroxycétone : un équivalent d’aldolisation'],
+    analogues: ['cuaac', 'diels-alder', 'spiro-oxindole', 'ozonolyse', 'michael'],
+    appli: 'Aminoalcools 1,3 et β-hydroxycétones masquées, hétérocycles azotés et oxygénés de chimie médicinale, chimie click sans métal.',
+    pieges: ['Dimérisation du dipôle', 'Régiochimie inversée avec les alcènes riches', 'Oublier que le vrai produit utile est souvent obtenu après coupure N–O'],
+    conf: 'haute', ref: V('Padwa, Pearson, Synthetic Applications of 1,3-Dipolar Cycloaddition Chemistry, Wiley, 2002'),
+  },
+  {
+    id: 'macrolactonisation', name: 'Macrolactonisation (Yamaguchi, Shiina, Mukaiyama)', aka: ['Yamaguchi', 'Shiina', 'Corey-Nicolaou', 'macrolactone'], cat: 'cycle',
+    tags: ['macrocycle', 'lactone', 'haute dilution', 'activation'], from: ['acide', 'alcool'], to: ['ester'],
+    scheme: { reactants: [SECOACIDE], products: [MACROLACTONE, 'O'], over: ['1) Cl₃C₆H₂COCl, Et₃N', '2) DMAP, toluène, reflux'], under: [] },
+    cond: {
+      reactifs: 'Séco-acide 1 éq. ; Yamaguchi : chlorure de 2,4,6-trichlorobenzoyle 1,2 éq. + Et₃N 1,5 éq. (anhydride mixte), puis DMAP 2–5 éq. ; Shiina : anhydride 2-méthyl-6-nitrobenzoïque (MNBA) + DMAP ; Mukaiyama : iodure de 2-chloro-1-méthylpyridinium + Et₃N ; Corey-Nicolaou : (PyS)₂ + PPh₃',
+      solvant: 'Toluène ou THF anhydre', temperature: 't.a. (anhydride) puis reflux (cyclisation)', duree: '1 h puis 2 à 12 h, addition très lente (seringue électrique) de l’anhydride dans le milieu chaud', atmosphere: 'N₂ ou Ar, anhydre',
+      traitement: 'Filtration de l’acide trichlorobenzoïque, lavage NaHCO₃, chromatographie', rendement: '50–90 % selon la taille et la préorganisation du cycle',
+    },
+    mech: [
+      { t: 'Anhydride mixte', mols: [SECOACIDE, 't:Cl₃C₆H₂COCl, Et₃N', '>>', 't:anhydride mixte'], txt: 'Le carboxylate attaque le chlorure d’acyle encombré : anhydride mixte. L’encombrement du partenaire trichlorobenzoyle oriente l’attaque suivante du bon côté.' },
+      { t: 'Acylpyridinium', mols: ['t:anhydride mixte', 't:DMAP', '>>', 't:ion acylpyridinium', 't:trichlorobenzoate'], txt: 'La DMAP attaque l’anhydride du côté le moins encombré : l’acyle du séco-acide est transféré sur la pyridine, donnant un acylpyridinium très électrophile.' },
+      { t: 'Fermeture intramoléculaire', mols: ['t:acylpyridinium', '>>', MACROLACTONE, 't:DMAP'], txt: 'L’alcool de la même molécule attaque l’acylpyridinium. L’addition très lente maintient une concentration quasi nulle en espèce activée : la rencontre intramoléculaire l’emporte sur la rencontre entre deux molécules.' },
+    ],
+    stereo: 'Aucun centre n’est touché : la liaison C–O de l’alcool est conservée (à la différence d’une macrolactonisation de Mitsunobu, qui inverse le carbinol). Les centres en α de l’acide peuvent s’épimériser si la base est trop forte ou le chauffage trop long.',
+    select: 'La compétition est entre cyclisation et oligomérisation : on joue sur la dilution (10⁻³ à 10⁻² M) et surtout sur l’addition lente. Les cycles de 12 à 20 chaînons passent bien si la chaîne est préorganisée (alcène Z, centres méthylés, liaison hydrogène) ; les cycles de 8 à 11 restent difficiles. Variante azotée : macrolactamisation avec HATU, PyBOP ou DEPBT, souvent plus facile car l’amine est plus nucléophile.',
+    compat: { ok: 'Éthers silylés, acétals, alcènes, époxydes, cétones', ko: 'Autres alcools ou acides libres, amines libres, groupes sensibles aux acylations' },
+    data: ['L’alternative RCM est devenue courante : le choix se fait selon le fragment le plus facile à préparer', 'La Mitsunobu macrocyclisante inverse le carbinol : utile pour corriger une configuration'],
+    analogues: ['steglich', 'esterification', 'rcm', 'amide-coupling', 'mitsunobu', 'acyloine'],
+    appli: 'Macrolides (érythromycine, épothilones, amphidinolides), peptides cycliques, étape finale de nombreuses synthèses totales.',
+    pieges: ['Addition trop rapide : oligomères et polymères', 'Épimérisation en α de l’acide', 'Alcool tertiaire : rendements faibles, préférer alors la lactonisation de Mukaiyama ou une autre déconnexion'],
+    conf: 'haute', ref: V('Parenty, Moreau, Campagne, Chem. Rev. 2006, 106, 911'),
+  },
+  {
+    id: 'cyclisation-amination', name: 'Hétérocycles azotés par amination réductrice intramoléculaire', aka: ['amination réductrice intramoléculaire', 'pyrrolidine', 'pipéridine'], cat: 'cycle',
+    tags: ['cycle', 'amine', 'iminium', 'hétérocycle'], from: ['cetone', 'amine'], to: ['amine'],
+    scheme: { reactants: [AMINOCETONE], products: [METHYLPIPERIDINE, 'O'], over: ['NaBH(OAc)₃ ou H₂/Pd'], under: ['DCE ou MeOH, t.a.'] },
+    cond: {
+      reactifs: 'Amino-cétone ou amino-aldéhyde (souvent engendré in situ par déprotection d’un azoture, d’un nitro, d’un Boc ou d’un carbamate) 1 éq., réducteur : NaBH(OAc)₃ 1,5 éq., NaBH₃CN 1,5 éq. (pH 5–6), ou H₂ 1–3 bar sur Pd/C ou Ni de Raney',
+      solvant: 'Dichloroéthane, THF ou MeOH ; AcOH 1 éq. pour catalyser la formation de l’iminium', temperature: 't.a. à 50 °C', duree: '2 à 24 h', atmosphere: 'N₂ (ou H₂ selon la méthode)',
+      traitement: 'Hydrolyse basique (NaHCO₃ ou NaOH), extraction, chromatographie ou cristallisation du sel', rendement: '60–95 %',
+    },
+    mech: [
+      { t: 'Attaque de l’amine', mols: [AMINOCETONE], arrows: ['0.0>0.5', '0.5-7>0.7'], txt: 'L’azote attaque le carbonyle placé en bout de chaîne : hémiaminal cyclique à six chaînons (ici) ou à cinq, selon la longueur de la chaîne.' },
+      { t: 'Formation de l’iminium cyclique', mols: ['t:hémiaminal cyclique', 't:H⁺', '>>', 'CC1=[NH+]CCCC1', 'O'], txt: 'La perte d’eau donne l’ion iminium cyclique, bien plus électrophile que la cétone de départ : c’est lui que le réducteur attaque.' },
+      { t: 'Réduction', mols: ['[H-]', 'CC1=[NH+]CCCC1'], arrows: ['0.0>1.1', '1.1-2>1.2'], txt: 'Le borohydrure, trop doux pour réduire une cétone neutre à ce pH, réduit l’iminium : amine cyclique. Cette chimiosélectivité est ce qui rend la réaction praticable en un pot.' },
+    ],
+    stereo: 'Sur un cycle substitué, l’hydrure approche par la face la moins encombrée et l’amine se place souvent en équatorial. En version asymétrique : hydrogénation par transfert avec un catalyseur Ru ou Ir chiral, ou acide phosphorique chiral et ester de Hantzsch.',
+    select: 'Tailles : pyrrolidines (5) et pipéridines (6) sont faciles, les azépanes (7) plus lents, les cycles de 8 à 11 difficiles. L’amine secondaire obtenue peut réagir une seconde fois (N-alkylation) : limiter le réducteur et la température. Variante : cyclisation d’un amino-aldéhyde sur un N-acyliminium, qui ouvre la porte aux additions C-nucléophiles (Mannich, aza-Sakurai).',
+    compat: { ok: 'Esters, éthers, amides, halogénures d’aryle, alcènes (avec les borohydrures)', ko: 'Aldéhydes supplémentaires, nitro et nitriles (avec H₂), amines concurrentes' },
+    data: ['NaBH(OAc)₃ ne réduit presque pas les cétones : d’où la sélectivité pour l’iminium', 'Les azotures sont des amines masquées idéales : la réduction de Staudinger déclenche la cyclisation'],
+    analogues: ['amination-reductrice', 'mannich', 'pictet-spengler', 'aza-spiro', 'staudinger'],
+    appli: 'Alcaloïdes pipéridiniques et pyrrolidiniques, fragments azotés saturés en chimie médicinale, cascades déprotection–cyclisation–réduction.',
+    pieges: ['Dimérisation intermoléculaire si la cyclisation est lente', 'Sur-alkylation de l’amine formée', 'Réduction prématurée du carbonyle avant la cyclisation (éviter NaBH₄)'],
+    conf: 'haute', ref: V('Abdel-Magid, Mehrman, Org. Process Res. Dev. 2006, 10, 971'),
+  },
+  {
+    id: 'mirc', name: 'Cyclopropanes par cyclisation amorcée par addition de Michael (MIRC)', aka: ['MIRC', 'Michael-initiated ring closure', 'cyclopropanation anionique'], cat: 'cycle',
+    tags: ['cycle', 'cyclopropane', 'Michael', 'SN2 intramoléculaire'], from: ['enone', 'halogenure'], to: ['cetone', 'ester'],
+    scheme: { reactants: ['C=CC(C)=O', CHLOROMALONATE], products: [CYCLOPROPANE_MIRC], over: ['K₂CO₃ ou NaH'], under: ['DMF ou THF, 0 °C → t.a.'] },
+    cond: {
+      reactifs: 'Accepteur de Michael 1 éq., nucléophile porteur d’un groupe partant (α-halomalonate, α-halosulfone, ylure de soufre, α-halonitrile) 1,1–1,3 éq., base 1,2–2 éq. : K₂CO₃, NaH, DBU, tBuOK ; version asymétrique : catalyse par transfert de phase chirale ou organocatalyse par iminium',
+      solvant: 'DMF, MeCN, THF ou toluène', temperature: '0 °C à t.a.', duree: '1 à 12 h', atmosphere: 'N₂',
+      traitement: 'Eau, extraction, chromatographie', rendement: '60–90 %',
+    },
+    mech: [
+      { t: 'Addition de Michael', mols: [CHLOROMALONATE, 'C=CC(C)=O'], arrows: ['0.4>1.0', '1.0-1>1.1-2', '1.2-4>1.4'], txt: 'Le carbanion stabilisé, qui porte aussi le chlore, s’additionne en 1,4 sur l’accepteur : énolate.' },
+      { t: 'Fermeture 3-exo-tet', mols: [ENOLATE_MIRC], arrows: ['0.1-3>0.3+0.5', '0.5-6>0.6'], txt: 'L’énolate revient attaquer le carbone porteur du chlore, par l’arrière : substitution intramoléculaire qui ferme le cycle à trois. Malgré la tension, la proximité imposée par la liaison qui vient d’être créée rend cette fermeture très rapide.' },
+      { t: 'Cyclopropane 1,1-disubstitué', mols: [CYCLOPROPANE_MIRC], txt: 'Deux liaisons C–C en une opération, sans carbène ni métal.' },
+    ],
+    stereo: 'La SN₂ interne impose une attaque dorsale : la configuration du carbone portant le groupe partant est inversée, ce qui fixe la stéréochimie relative du cyclopropane (souvent trans entre les groupes volumineux). Les versions catalytiques asymétriques (sels d’ammonium de cinchona, iminium de MacMillan) donnent de bons excès énantiomériques.',
+    select: 'Complémentaire des carbènes : le MIRC part d’un alcène pauvre en électrons, là où Simmons-Smith et les carbénoïdes de rhodium exigent un alcène riche. Avec un ylure de soufre à la place de l’halogénure, c’est le soufre qui joue le rôle de groupe partant (variante de Corey-Chaykovsky sur énone). Des accepteurs à chaîne plus longue donnent des cyclopentanes (5-exo-tet).',
+    compat: { ok: 'Esters, nitriles, cétones, arènes', ko: 'Nucléophiles concurrents, groupes partants ailleurs dans la molécule, bases fortes sur substrats fragiles' },
+    data: ['Tension du cyclopropane ≈ 115 kJ/mol, compensée par la force motrice de l’alkylation', 'Les cyclopropanes 1,1-diesters (donneur-accepteur) s’ouvrent ensuite facilement : briques de cycloadditions formelles'],
+    analogues: ['michael', 'corey-chaykovsky', 'simmons-smith', 'spiro-michael', 'malonique'],
+    appli: 'Cyclopropanes fonctionnalisés pour la chimie médicinale (rigidité, stabilité métabolique), cyclopropanes donneur-accepteur, analogues d’acides aminés contraints.',
+    pieges: ['Addition de Michael sans fermeture si le groupe partant est trop mauvais (préférer Cl ou Br en α d’un ester)', 'Rétro-Michael en milieu trop basique', 'O-alkylation de l’énolate'],
+    conf: 'moyenne', ref: V('Little, Dawson, Tetrahedron Lett. 1980, 21, 2609'),
+  },
+  {
+    id: 'cyclotrimerisation', name: 'Benzènes et pyridines par cyclotrimérisation [2+2+2]', aka: ['[2+2+2]', 'Vollhardt', 'Reppe', 'CpCo(CO)₂'], cat: 'cycle',
+    tags: ['cycle', 'aromatique', 'cobalt', 'économie d’atomes'], from: ['alcyne', 'nitrile'], to: ['arene'],
+    scheme: { reactants: ['C#CCCCCC#C', 'C#C[Si](C)(C)C'], products: ['t:benzène fusionné silylé'], over: ['CpCo(CO)₂ (10 mol %)'], under: ['hν ou Δ, xylène'] },
+    cond: {
+      reactifs: 'Diyne 1 éq. et alcyne (ou nitrile) partenaire 2–10 éq. (souvent le bis(triméthylsilyl)acétylène, qui sert aussi de solvant)', catalyseur: 'CpCo(CO)₂ 5–20 mol %, ou Cp*RuCl(cod), RhCl(PPh₃)₃, Ni(0), Ir ; Reppe : Ni(CN)₂ sous pression',
+      solvant: 'Xylène, toluène, décane ou l’alcyne partenaire', temperature: '110–160 °C, ou t.a. sous irradiation (le cobalt perd CO à la lumière)', duree: '2 à 24 h', atmosphere: 'Ar, dégazé',
+      traitement: 'Filtration sur silice, chromatographie', rendement: '50–90 %',
+    },
+    mech: [
+      { t: 'Coordination de deux alcynes', mols: ['t:CpCo(CO)₂', 't:diyne', '>>', 't:bis(alcyne)-cobalt', 't:2 CO'], txt: 'Le métal perd ses deux CO (chauffage ou photochimie) et fixe les deux alcynes du diyne : c’est leur attachement simultané au même métal qui remplace la rencontre improbable de trois molécules.' },
+      { t: 'Couplage oxydant', mols: ['t:bis(alcyne)-cobalt', '>>', 't:métallacyclopentadiène'], txt: 'Les deux alcynes se couplent sur le métal : métallacyclopentadiène (cobaltacycle), le métal s’oxydant de deux unités.' },
+      { t: 'Insertion du troisième partenaire', mols: ['t:métallacyclopentadiène', 't:alcyne ou nitrile', '>>', 't:métallacycle à sept chaînons'], txt: 'Le troisième partenaire s’insère (ou réalise une cycloaddition [4+2] sur le diène du métallacycle). Avec un nitrile, l’azote entre dans le cycle : on obtient une pyridine.' },
+      { t: 'Élimination réductrice', mols: ['t:métallacycle', '>>', 't:arène ou pyridine', 't:catalyseur régénéré'], txt: 'L’élimination réductrice libère le cycle aromatique : trois liaisons C–C (ou deux C–C et une C–N) formées en une opération, sans aucun sous-produit.' },
+    ],
+    stereo: 'Sans objet sur le cycle aromatique obtenu ; les versions atroposélectives construisent des biaryles ou des hélicènes à chiralité axiale en contrôlant la face du métallacycle.',
+    select: 'Trois alcynes identiques : un seul produit. Trois différents : mélange ingérable — d’où l’emploi d’un diyne (deux des trois partenaires sont attachés) et d’un troisième alcyne en excès, souvent silylé pour bloquer la régiochimie et offrir une poignée de fonctionnalisation. Avec un nitrile : pyridine ; avec deux nitriles : triazine.',
+    compat: { ok: 'Éthers, esters, amines protégées, halogénures d’aryle', ko: 'Alcynes terminaux non protégés (oligomérisation), alcènes très riches, oxygène' },
+    data: ['Économie d’atomes de 100 % : aucun sous-produit', 'La synthèse de l’estrone par Vollhardt illustre la construction d’un cycle aromatique en fin de molécule'],
+    analogues: ['dotz', 'diels-alder', 'pauson-khand', 'sonogashira', 'aromatisation'],
+    appli: 'Arènes polysubstitués et pyridines difficiles à obtenir par substitution électrophile, hélicènes, matériaux conjugués, estrone (Vollhardt).',
+    pieges: ['Mélanges de régioisomères en version intermoléculaire', 'Oligomérisation du diyne', 'Catalyseur au cobalt sensible à l’air'],
+    conf: 'moyenne', ref: V('Vollhardt, Angew. Chem. Int. Ed. Engl. 1984, 23, 539'),
+  },
+  {
+    id: 'dotz', name: 'Benzannulation de Dötz', aka: ['Dötz', 'carbène de Fischer', 'phénol par annélation'], cat: 'cycle',
+    tags: ['cycle', 'aromatique', 'chrome', 'carbène'], from: ['alcyne', 'arene'], to: ['phenol', 'arene'],
+    scheme: { reactants: ['t:(CO)₅Cr=C(OMe)Ph', 'CCC#CCC'], products: ['t:phénol tétrasubstitué complexé au Cr(CO)₃'], over: ['THF ou tBuOMe'], under: ['45–60 °C'] },
+    cond: {
+      reactifs: 'Carbène de Fischer aryl- ou vinyl-alcoxy 1 éq. (préparé à partir de Cr(CO)₆ + RLi puis Me₃O⁺BF₄⁻), alcyne 1,2–3 éq. ; le CO vient du métal lui-même',
+      solvant: 'THF, tBuOMe ou heptane, dégazé', temperature: '45–60 °C', duree: '2 à 12 h', atmosphere: 'Ar ; attention au CO libéré',
+      traitement: 'Oxydation (CAN, air, hν) pour décomplexer le Cr(CO)₃, ou conservation du complexe pour la suite ; chromatographie', rendement: '50–85 %',
+    },
+    mech: [
+      { t: 'Perte de CO et coordination de l’alcyne', mols: ['t:(CO)₅Cr=C(OMe)Ar', 't:alcyne', '>>', 't:complexe alcyne–carbène', 't:CO'], txt: 'Le chrome perd un CO : l’alcyne prend sa place sur le métal, à côté du carbène.' },
+      { t: 'Insertion de l’alcyne', mols: ['t:complexe', '>>', 't:vinylcarbène de chrome'], txt: 'L’alcyne s’insère dans la liaison Cr=C : nouveau carbène, désormais vinylique, qui porte déjà trois des six carbones du futur cycle.' },
+      { t: 'Insertion de CO et cyclisation', mols: ['t:vinylcarbène', 't:CO', '>>', 't:vinylcétène', '>>', 't:cyclohexadiénone'], txt: 'Un CO s’insère pour donner un vinylcétène, qui se referme par électrocyclisation sur le cycle aromatique de départ.' },
+      { t: 'Tautomérie', mols: ['t:cyclohexadiénone', '>>', 't:phénol complexé au Cr(CO)₃'], txt: 'La tautomérie donne le phénol : un cycle aromatique entièrement neuf, portant quatre substituants placés à coup sûr, et encore complexé au chrome (ce qui permet des réactions faciales ultérieures).' },
+    ],
+    stereo: 'Sans objet sur le cycle ; le complexe Cr(CO)₃ qui reste sur l’arène bloque une face et permet ensuite des additions et des déprotonations stéréocontrôlées.',
+    select: 'Régiochimie fiable : le gros substituant de l’alcyne se retrouve toujours voisin du phénol. C’est la force de la méthode : construire un benzène tétrasubstitué avec une orientation prévisible, là où une suite de substitutions électrophiles donnerait des mélanges.',
+    compat: { ok: 'Éthers, esters, halogénures, alcènes isolés', ko: 'Alcynes terminaux (polymérisation), nucléophiles forts, oxygène' },
+    data: ['Les carbènes de Fischer sont électrophiles au carbone carbénique, à l’inverse des carbènes de Schrock (Tebbe, métathèse)', 'Le chrome fournit le CO : aucune pression de gaz n’est nécessaire'],
+    analogues: ['cyclotrimerisation', 'diels-alder', 'fc-acylation', 'nazarov', 'tebbe'],
+    appli: 'Phénols et quinones polysubstitués de produits naturels (antibiotiques de la famille des anthracyclines), arènes complexés pour la synthèse asymétrique.',
+    pieges: ['Toxicité du Cr(CO)₆ et du CO dégagé', 'Alcynes terminaux mal adaptés', 'Décomplexation oxydante à ne pas oublier'],
+    conf: 'moyenne', ref: V('Dötz, Tomuschat, Chem. Soc. Rev. 1999, 28, 187'),
+  },
+  {
+    id: 'aromatisation', name: 'Aromatisation par déshydrogénation', aka: ['DDQ', 'chloranile', 'Pd/C', 'soufre'], cat: 'cycle',
+    tags: ['aromatique', 'oxydation', 'transfert d’hydrure', 'déshydrogénation'], from: ['alcene', 'cetone'], to: ['arene', 'phenol'],
+    scheme: { reactants: ['C1=CCCC=C1'], products: ['c1ccccc1'], over: ['DDQ ou chloranile'], under: ['dioxane ou toluène, reflux'] },
+    cond: {
+      reactifs: 'Cycle partiellement insaturé 1 éq. ; oxydant : DDQ 1–2 éq. par liaison à créer, chloranile 1–3 éq., ou Pd/C 10 % (5–20 % en masse) avec ou sans accepteur d’hydrogène (cyclohexène, maléate), ou S₈ et Se à haute température, ou MnO₂, CAN',
+      solvant: 'Dioxane, toluène, xylène ou benzène ; sans solvant pour le soufre', temperature: 'Reflux (80–140 °C) ; 200–300 °C pour S et Se', duree: '1 à 24 h', atmosphere: 'N₂ ; air possible avec Pd/C',
+      traitement: 'Filtration de l’hydroquinone formée ou du catalyseur, lavage NaOH dilué (retire les phénols issus de la DDQ réduite), chromatographie', rendement: '60–95 %',
+    },
+    mech: [
+      { t: 'Transfert d’hydrure vers la quinone', mols: [CYCLOHEXADIENE, QUINONE], arrows: ['0.0-1>1.3', '1.2-3>1.1-2', '1.0-1>1.0'], txt: 'La quinone, très électrophile, reçoit l’hydrure du carbone sp³ sur l’un de ses carbones : il reste un cation cyclohexadiényle d’un côté, un énolate (bientôt phénolate) de l’autre. Les quinones les plus pauvres en électrons (DDQ, chloranile) sont les plus efficaces.' },
+      { t: 'Perte d’un proton', mols: ['t:cation cyclohexadiényle', 't:phénolate', '>>', 'c1ccccc1', 't:hydroquinone'], txt: 'Le phénolate reprend le proton : le cycle devient aromatique et la quinone finit en hydroquinone. Le gain d’énergie de résonance (≈ 150 kJ/mol pour le benzène) est le moteur.' },
+      { t: 'Variante catalytique', mols: ['t:cycle partiellement saturé', 't:Pd/C, Δ', '>>', 't:arène', 't:H₂ (ou accepteur réduit)'], txt: 'Sur palladium, les hydrogènes partent sous forme de H₂ (ou sont transférés à un accepteur). Le soufre et le sélénium jouent le même rôle à plus haute température, en dégageant H₂S ou H₂Se.' },
+    ],
+    stereo: 'Les centres stéréogènes du cycle aromatisé disparaissent, par construction. Ceux des chaînes latérales sont conservés avec la DDQ, mais peuvent épimériser à 250 °C avec le soufre.',
+    select: 'Ordre de facilité : cyclohexa-1,4-diène > cyclohexène > cyclohexane (ce dernier n’est pas déshydrogéné dans des conditions douces). Les dihydropyridines et les tétrahydrocarbazoles s’aromatisent très facilement. La DDQ est aussi utilisée pour créer une énone (déshydrogénation en α,β) : limiter les équivalents pour ne pas aller trop loin.',
+    compat: { ok: 'Esters, éthers, halogénures, amides', ko: 'Arènes riches et indoles (oxydés eux aussi), alcools benzyliques (oxydés en carbonyles), éthers de PMB (clivés par la DDQ)' },
+    data: ['Potentiels de réduction : DDQ ≈ 0,5 V ; chloranile ≈ 0,0 V (DDQ plus oxydante)', 'La déshydrogénation est l’étape finale de nombreuses synthèses d’hétérocycles (dihydropyridine → pyridine, tétrahydrocarbazole → carbazole)'],
+    analogues: ['hantzsch', 'skraup', 'birch', 'pmb', 'cyclotrimerisation'],
+    appli: 'Dernière étape d’une synthèse d’hétérocycle aromatique, préparation de phénanthrènes et de carbazoles, formation d’énones à partir de cétones.',
+    pieges: ['Clivage involontaire d’un PMB par la DDQ', 'Résidus colorés de DDQ réduite', 'Chauffer au soufre : conditions brutales, réservées aux squelettes robustes'],
+    conf: 'haute', ref: V('Fu, Chen, Synthesis 2008, 3999'),
+  },
+  {
+    id: 'achmatowicz', name: 'Réarrangement d’Achmatowicz', aka: ['Achmatowicz', 'furane → pyranone', 'extension oxydante'], cat: 'cycle',
+    tags: ['cycle', 'hétérocycle', 'oxydation', 'sucres'], from: ['ether', 'alcool'], to: ['enone', 'acetal'],
+    scheme: { reactants: [FURFURYL], products: [PYRANONE], over: ['NBS, H₂O (ou mCPBA)'], under: ['THF/H₂O, 0 °C'] },
+    cond: {
+      reactifs: 'Alcool furfurylique 1 éq. ; oxydant : NBS 1,1 éq. dans THF/H₂O, ou mCPBA 1,1 éq., ou Br₂/MeOH puis hydrolyse, ou VO(acac)₂/tBuOOH, ou oxydation électrochimique',
+      solvant: 'THF/H₂O, CH₂Cl₂ ou MeOH', temperature: '0 °C → t.a.', duree: '30 min à 3 h', atmosphere: 'N₂',
+      traitement: 'Lavage Na₂S₂O₃ puis NaHCO₃, extraction ; le lactol brut est souvent engagé directement (acylation, glycosylation)', rendement: '60–90 %',
+    },
+    mech: [
+      { t: 'Oxydation du furane', mols: [FURFURYL, 't:NBS, H₂O', '>>', 't:2,5-dialcoxy-dihydrofurane'], txt: 'Le furane, riche en électrons, est attaqué par l’électrophile puis par l’eau : l’aromaticité est perdue et les deux carbones voisins de l’oxygène portent maintenant des fonctions oxygénées.' },
+      { t: 'Ouverture en ènedione', mols: ['t:dihydrofurane oxydé', '>>', 't:cis-ènedione (1,4-dicarbonyle insaturé)'], txt: 'Le cycle s’ouvre : on obtient un composé 1,4-dicarbonylé insaturé portant l’alcool de départ à une extrémité.' },
+      { t: 'Refermeture en pyranone', mols: ['t:ènedione', '>>', PYRANONE], txt: 'L’alcool se referme sur l’aldéhyde en formant un cycle à six : la pyranone. Bilan : un cycle à cinq aromatique est devenu un cycle à six fonctionnalisé, avec un carbone de plus dans le cycle.' },
+    ],
+    stereo: 'Le lactol anomérique obtenu est un mélange, mais il est ensuite fixé : une acylation ou une glycosylation suivie d’une substitution allylique (Tsuji-Trost) donne le pyranoside d’une seule configuration. À partir d’un alcool furfurylique énantiopur (réduction CBS, ou dédoublement enzymatique), toute la série de sucres construite ensuite est énantiopure.',
+    select: 'Le produit est un véritable centre de distribution : la double liaison se fonctionnalise (époxydation, dihydroxylation, hydrogénation), la cétone se réduit et le lactol se glycosyle. C’est pourquoi l’Achmatowicz est la porte d’entrée classique vers les sucres rares et les polyols « de novo », sans partir du pool chiral.',
+    compat: { ok: 'Esters, éthers silylés, alcènes isolés, halogénures', ko: 'Arènes riches et alcènes électroniquement riches (oxydés), thioéthers, amines libres' },
+    data: ['Le squelette obtenu correspond à un hexose en degré d’oxydation 3', 'Variante azotée (aza-Achmatowicz) à partir des furfurylamines : accès aux pipéridinoses'],
+    analogues: ['epoxydation', 'spirocetalisation', 'tsuji-trost', 'dihydroxylation', 'acetal'],
+    appli: 'Synthèse « de novo » de sucres et d’aminosucres, pyranones de produits naturels, construction rapide de polyols stéréodéfinis.',
+    pieges: ['Produit instable en milieu acide : neutraliser et engager rapidement', 'Suroxydation avec un excès de NBS', 'Mélange d’anomères à l’analyse, qui n’est pas un problème si l’étape suivante les converge'],
+    conf: 'moyenne', ref: V('Achmatowicz, Bukowski, Szechner, Zwierzchowska, Zamojski, Tetrahedron 1971, 27, 1973'),
+  },
+  {
+    id: 'bergman', name: 'Cycloaromatisation de Bergman', aka: ['Bergman', 'ènediyne', 'para-benzyne', 'calichéamicine'], cat: 'cycle',
+    tags: ['aromatique', 'diradical', 'ènediyne', 'biologie'], from: ['alcyne'], to: ['arene'],
+    scheme: { reactants: [ENEDIYNE], products: ['c1ccccc1'], over: ['Δ (ou déclenchement du médicament)'], under: ['via le para-benzyne, puis 2 H• arrachés au milieu'] },
+    cond: {
+      reactifs: 'Ènediyne (Z)-hex-3-ène-1,5-diyne ou analogue cyclique ; donneur d’hydrogène : 1,4-cyclohexadiène, 1,4-CHD, ou l’ADN lui-même in vivo',
+      solvant: '1,4-Cyclohexadiène, benzène ou chlorobenzène dégazé', temperature: '200 °C pour l’ènediyne acyclique ; 20–40 °C pour un cycle à dix chaînons', duree: '1 à 24 h', atmosphere: 'Ar, dégazé (O₂ piège les radicaux)',
+      traitement: 'Évaporation, chromatographie ; en version biologique, la « réaction » est la coupure de l’ADN', rendement: '30–80 % (très variable)',
+    },
+    mech: [
+      { t: 'Cycloaromatisation', mols: [ENEDIYNE], arrows: ['~0.0-1>0.0+0.5', '~0.4-5>0.0+0.5', '~0.0-1>0.1', '~0.4-5>0.4'], txt: 'Les deux extrémités des alcynes se rapprochent et une liaison σ se forme entre elles de façon homolytique : chaque triple liaison fournit un électron à la nouvelle liaison, et garde l’autre sous forme de radical.' },
+      { t: 'para-Benzyne', mols: ['t:1,4-didéhydrobenzène (para-benzyne)'], txt: 'Le produit est un cycle aromatique portant deux radicaux en para : espèce très réactive, mais déjà aromatique, ce qui explique que la réaction soit presque athermique.' },
+      { t: 'Arrachement de deux hydrogènes', mols: ['t:para-benzyne', 't:2 H–donneur', '>>', 'c1ccccc1'], txt: 'Le diradical arrache deux atomes d’hydrogène au donneur (le 1,4-cyclohexadiène au laboratoire, le squelette désoxyribose de l’ADN dans la cellule) : benzène, et deux radicaux sur le donneur.' },
+    ],
+    stereo: 'Sans objet. Le paramètre décisif est géométrique : la distance entre les deux carbones terminaux des alcynes. Au-dessus de 3,4 Å, rien ne se passe ; en dessous de 3,2 Å, la cyclisation est spontanée à température ambiante.',
+    select: 'C’est cette distance critique qui fait le mode d’action des antibiotiques ènediynes : tant que le médicament est « armé », le cycle à dix chaînons maintient les alcynes écartés ; une réaction déclenchante (addition d’un thiol, ouverture d’un époxyde) change la géométrie, rapproche les extrémités, et le diradical se forme au contact de l’ADN. Variantes : Myers-Saito et Schmittel pour les ényne-allènes.',
+    compat: { ok: 'Éthers, esters, arènes', ko: 'Oxygène (piège les radicaux), thiols (déclenchent prématurément), chaleur excessive (polymérisation)' },
+    data: ['ΔH ≈ +33 kJ/mol seulement : l’aromatisation compense la rupture des deux liaisons π', 'Médicaments concernés : calichéamicine, esperamicine, dynémicine, néocarzinostatine (voie Myers-Saito)'],
+    analogues: ['cyclisation-radicalaire', 'aromatisation', 'diels-alder', 'cascade-radicalaire', 'cuaac'],
+    appli: 'Compréhension des antibiotiques antitumoraux ènediynes, coupure programmée de l’ADN, synthèse de polyaromatiques par cascade.',
+    pieges: ['Composés potentiellement très toxiques : manipuler les ènediynes cycliques avec précaution', 'Sans donneur de H, le diradical polymérise', 'La température de déclenchement dépend énormément du squelette'],
+    conf: 'moyenne', ref: V('Jones, Bergman, J. Am. Chem. Soc. 1972, 94, 660 ; Nicolaou, Dai, Angew. Chem. Int. Ed. Engl. 1991, 30, 1387'),
+  },
+  {
+    id: 'oxa-michael', name: 'Éthers cycliques par oxa-Michael intramoléculaire', aka: ['oxa-Michael', 'tétrahydrofurane', 'tétrahydropyrane', 'Baldwin'], cat: 'cycle',
+    tags: ['cycle', 'hétérocycle', 'Michael', 'réversible'], from: ['alcool', 'enone'], to: ['ether', 'cetone'],
+    scheme: { reactants: [HYDROXYENONE], products: [THF_OXA], over: ['KOtBu cat. ou DBU'], under: ['THF, 0 °C → t.a.'] },
+    cond: {
+      reactifs: 'Alcool portant un accepteur de Michael 1 éq., base catalytique : tBuOK, DBU, NaH, K₂CO₃ 0,1–0,3 éq. ; ou acide (TsOH, PPTS) ; ou organocatalyse par amine chirale pour la version asymétrique',
+      solvant: 'THF, CH₂Cl₂, MeCN ou toluène', temperature: '0 °C à t.a. (reflux pour équilibrer)', duree: '1 à 24 h', atmosphere: 'N₂',
+      traitement: 'Neutralisation, extraction, chromatographie', rendement: '60–90 %',
+    },
+    mech: [
+      { t: 'Addition conjuguée de l’alcoolate', mols: [HYDROXYENONE], arrows: ['0.0>0.4', '0.4-5>0.5-6', '0.6-8>0.8'], txt: 'L’alcoolate (ou l’alcool, en catalyse acide) attaque le carbone β de l’accepteur, par voie intramoléculaire : ici la fermeture est 5-exo-trig, la plus favorable d’après les règles de Baldwin.' },
+      { t: 'Protonation de l’énolate', mols: ['t:énolate cyclique', '>>', THF_OXA], txt: 'L’énolate reprend un proton : éther cyclique portant une chaîne cétonique. Toutes les étapes sont réversibles, ce qui a deux conséquences : le produit obtenu est le plus stable, et un excès de base peut rouvrir le cycle.' },
+      { t: 'Choix exo ou endo', mols: ['t:5-exo-trig (favorisée)', '<=>', 't:6-endo-trig (défavorisée)'], txt: 'L’alcool peut en principe attaquer deux carbones. Baldwin : exo-trig est permise pour 3 à 7 chaînons, endo-trig seulement à partir de 6, et reste plus lente. Pour obtenir un tétrahydropyrane 6-endo, il faut biaiser le substrat (substituant sur le carbone exo, acide de Lewis, ou passer par un époxyde ou une cyclisation de Prins).' },
+    ],
+    stereo: 'La cyclisation passe par un état de transition de type chaise (pour les cycles à six) : les substituants se placent en équatorial et la relation 2,6-cis est très majoritaire. Versions asymétriques par organocatalyse iminium ou par catalyse à l’acide phosphorique chiral.',
+    select: 'Règles de Baldwin, cas général des cyclisations : favorisées 3- à 7-exo-tet et -trig, 6- à 7-endo-trig, 3- à 7-exo-dig interdites sous 5, endo-dig favorisées. Le cas réversible de l’oxa-Michael ajoute une règle pratique : à long terme, c’est la stabilité du cycle, pas sa vitesse de formation, qui décide.',
+    compat: { ok: 'Esters, éthers silylés, acétals, halogénures', ko: 'Autres nucléophiles (amines, thiols, qui réagissent plus vite), accepteurs supplémentaires' },
+    data: ['Ordre de nucléophilie en Michael : thiol ≫ amine > alcoolate ; d’où la facilité des thia-Michael', 'Les polyéthers marins (brévétoxines) sont construits par des cascades d’oxa-Michael ou d’ouvertures d’époxydes en 6-endo'],
+    analogues: ['michael', 'prins', 'spirocetalisation', 'epoxyde-ouverture', 'conia-ene', 'cyclisation-amination'],
+    appli: 'Tétrahydrofuranes et tétrahydropyranes de produits naturels, cascades de polycyclisation, chromanes et flavanones (oxa-Michael sur les chalcones).',
+    pieges: ['Réouverture du cycle en milieu trop basique', 'Obtenir le THF 5-exo quand on voulait le THP 6-endo', 'Élimination (rétro-oxa-Michael) lors du traitement'],
+    conf: 'moyenne', ref: V('Nising, Bräse, Chem. Soc. Rev. 2012, 41, 988'),
+  },
+];

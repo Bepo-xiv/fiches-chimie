@@ -1,6 +1,6 @@
 // Mémo : table de pKa et abréviations, avec filtre.
 import { el, fill, add } from '../ui.js';
-import { PKA, ABBR, PROTECT } from '../../data/memo.js';
+import { PKA, ABBR, PROTECT, BALDWIN } from '../../data/memo.js';
 import { fold } from '../search.js';
 
 export function renderMemo(main) {
@@ -13,6 +13,9 @@ export function renderMemo(main) {
     fill(out, 
       el('h2', {}, 'pKa usuels'), el('p.muted', {}, 'Valeurs approximatives (eau, sauf mention), à vérifier. Une base déprotone quantitativement un acide dont le pKa est inférieur d’au moins 2 à 3 unités à celui de son acide conjugué.'),
       table(['Acide', 'pKa', 'Remarque'], PKA.filter(keep)),
+      el('h2', { style: { marginTop: '22px' } }, 'Règles de Baldwin (fermetures de cycle)'),
+      el('p.muted', {}, 'Le chiffre est la taille du cycle formé. « exo » : la liaison qui se rompt est à l’extérieur du cycle ; « endo » : elle est à l’intérieur. tet, trig, dig : le carbone attaqué est sp³, sp² ou sp. Ces règles disent ce qui est géométriquement accessible, pas ce qui est thermodynamiquement stable.'),
+      table(['Type de cyclisation', 'Permise ?', 'Exemple'], BALDWIN.filter(keep)),
       el('h2', { style: { marginTop: '22px' } }, 'Groupes protecteurs et orthogonalité'),
       el('p.muted', {}, 'Deux groupes sont orthogonaux si chacun se retire sans toucher l’autre : acide (Boc, tBu, trityle), base (Fmoc, esters, acétates), hydrogénolyse (Bn, Cbz, BOM), fluorure (silyles, SEM), palladium (Alloc, allyle), zinc (Troc), oxydation (PMB), thiolate (nosyle), lumière (o-nitrobenzyle).'),
       table(['Groupe', 'Protège', 'Pose', 'Clivage sélectif'], PROTECT.filter(keep)),

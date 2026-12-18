@@ -1,6 +1,6 @@
 # Fiches de chimie organique
 
-Application de fiches de réactions pour iPad et Apple Pencil : 204 réactions, mécanismes animés flèche par
+Application de fiches de réactions pour iPad et Apple Pencil : 230 réactions, mécanismes animés flèche par
 flèche, révision au Pencil avec correction automatique des flèches, répétition espacée, QCM, oral blanc,
 carte des réactions avec recherche de chemins de synthèse, aide à la rétrosynthèse, comparaison de fiches,
 PDF manuscrits joints et annotés, éditeur de structures et de fiches.
@@ -15,6 +15,12 @@ trityle, esters, benzylidène, dithiane, Alloc, Troc, nosyle, SEM/MEM/BOM, migra
 groupes photolabiles) avec une table d'orthogonalité dans l'écran **Mémo**, et **Composés spiro**
 (12 fiches : spirocétalisation, double alkylation, spiro-époxydes, désaromatisation, RCM, semi-pinacolique,
 spiro-oxindoles, halolactonisation, double Michael, aza-spiro, Prins, Heck désaromatisante).
+
+Deux autres packs couvrent la construction des squelettes : **Synthèse de cycles** (14 fiches : aldolisation
+intramoléculaire, Dieckmann, Conia-ène, [2+2] photochimique, cycloadditions 1,3-dipolaires, macrolactonisation,
+MIRC, [2+2+2], Dötz, aromatisation, Achmatowicz, Bergman, oxa-Michael) et **Bicycles et tricycles** (12 fiches :
+Diels-Alder intramoléculaire, cascades cationiques et radicalaires, de Mayo, Heck domino, bicyclo[1.1.1]pentanes,
+norbornène, [4+3], ROM/RCM tandem, aza-Cope/Mannich, tropinone, cubane), avec les règles de Baldwin dans le Mémo.
 
 100 % hors ligne, sans compte ni serveur. Sauvegarde et restauration par fichier.
 

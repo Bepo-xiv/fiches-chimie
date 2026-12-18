@@ -1,6 +1,6 @@
 // Fichier généré par tools/preparer.mjs : ne pas le modifier à la main.
 self.__PRECACHE = {
- "version": "c569720e93",
+ "version": "f16d3e7d89",
  "files": [
   "./",
   "./index.html",
@@ -44,6 +44,8 @@ self.__PRECACHE = {
   "./data/r15-classiques-sigmatropiques-photochimie.js",
   "./data/r16-protections-avancees.js",
   "./data/r17-spiro.js",
+  "./data/r18-cycles.js",
+  "./data/r19-polycycles.js",
   "./data/r2-additions.js",
   "./data/r3-aromatique.js",
   "./data/r4-carbonyles.js",

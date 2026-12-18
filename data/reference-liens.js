@@ -61,7 +61,14 @@ benzylidene@G=benzylidene | p-methoxybenzylidene@G=benzylidene | 1,3-dithiane@G=
 esters methylique@G=ester-acide | ethylique@G=ester-acide | tert-butylique@G=ester-acide | benzylique@G=ester-acide | allylique@G=ester-acide
 nosyle@G=nosyle | synthese d'amines de fukuyama=nosyle | migration de groupes silyle et acyle=acyl-migration
 groupes photolabiles=photolabile | groupes protecteurs photolabiles=photolabile
-spirocetalisation=spirocetalisation | desaromatisation oxydante des phenols=spiro-desaromatisation | halolactonisation=spirolactonisation
+spirocetalisation=spirocetalisation
+dieckmann=dieckmann-note | conia-ene=conia-ene | de mayo=de-mayo | bergman=bergman | achmatowicz=achmatowicz
+dotz=dotz | benzannulation de dotz=dotz | cyclotrimerisation [2+2+2]=cyclotrimerisation | macrolactonisations de yamaguchi=macrolactonisation
+aromatisation par ddq=aromatisation | nitrones=cycloaddition-13 | oxydes de nitrile=cycloaddition-13
+photocycloaddition enone-alcene=cyclobutane-22 | cycloaddition [2+2] enone-alcene=cyclobutane-22
+[4+3]=cycloaddition-43 | robinson-schopf=robinson-schopf | aza-cope/mannich=aza-cope-mannich | aza-cope=aza-cope-mannich
+cyclisation initiee par addition de michael=mirc | cyclisations cationiques de polyenes=cyclisation-polyene | cyclisations de polyenes=cyclisation-polyene
+par ouverture de cycle=tandem-rom-rcm | aldolisation et condensation aldoliques=aldol-intra | desaromatisation oxydante des phenols=spiro-desaromatisation | halolactonisation=spirolactonisation
 sn1=sn1 | sn2=sn2 | tosylation / mesylation / triflation puis deplacement=tosylation | sulfonamide@H1=sulfonamide | oxetanes par paterno-buchi=paterno-buchi | jacobsen-katsuki=jacobsen-epoxydation | epoxydation de jacobsen=jacobsen-epoxydation
 `;
 

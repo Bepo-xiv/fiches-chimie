@@ -48,6 +48,8 @@ export const CATEGORIES = {
   couplage: { name: 'Couplages et métathèse', color: '#1971c2' },
   protection: { name: 'Protections', color: '#5c7c2f' },
   spiro: { name: 'Composés spiro', color: '#a61e4d' },
+  cycle: { name: 'Synthèse de cycles', color: '#74b816' },
+  polycycle: { name: 'Bicycles et tricycles', color: '#846358' },
   radicalaire: { name: 'Réactions radicalaires', color: '#e8590c' },
   medchem: { name: 'Chimie médicinale', color: '#0b7285' },
   perso: { name: 'Mes fiches', color: '#495057' },

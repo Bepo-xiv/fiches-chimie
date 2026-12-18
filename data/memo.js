@@ -109,3 +109,16 @@ export const PROTECT = [
   ['o-Nitrobenzyle', 'Alcool, acide, amine', 'o-NO₂C₆H₄CH₂Br, base', 'Lumière 350–420 nm, sans réactif'],
   ['MIDA / pinacol / BF₃K', 'Acide boronique', 'MIDA, pinacol, KHF₂', 'NaOH aq. (MIDA) ; hydrolyse ; usage direct'],
 ];
+
+/** Règles de Baldwin : géométrie des fermetures de cycle. exo = la liaison rompue est hors du cycle ; endo = dans le cycle.
+ * tet, trig, dig : hybridation du carbone attaqué (sp³, sp², sp). Règles empiriques, à nuancer. */
+export const BALDWIN = [
+  ['3-exo-tet à 7-exo-tet', 'Favorisée', 'Fermeture d\'époxyde, cyclopropane par MIRC, SN2 interne'],
+  ['3-endo-tet à 6-endo-tet', 'Défavorisée', 'L\'angle d\'attaque de 180° (SN2) ne peut pas être atteint dans le cycle'],
+  ['3-exo-trig à 7-exo-trig', 'Favorisée', 'Aldolisation intramoléculaire, oxa-Michael 5-exo, cyclisation radicalaire 5-exo'],
+  ['3-endo-trig à 5-endo-trig', 'Défavorisée', 'Un alcool en γ d\'une énone ne donne pas l\'oxétane ni le THF par cette voie'],
+  ['6-endo-trig et 7-endo-trig', 'Favorisée', 'Cyclisations de polyènes (6-endo), tétrahydropyranes'],
+  ['3-exo-dig et 4-exo-dig', 'Défavorisée', 'La géométrie linéaire de l\'alcyne l\'interdit'],
+  ['5-exo-dig à 7-exo-dig', 'Favorisée', 'Conia-ène, cyclisation d\'ényne à l\'or, lactonisation sur alcyne'],
+  ['3-endo-dig à 7-endo-dig', 'Favorisée', '5-endo-dig possible sur alcyne activé par un métal π-acide (Au, Pt)'],
+];

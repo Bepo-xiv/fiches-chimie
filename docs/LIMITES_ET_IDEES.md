@@ -4,7 +4,7 @@
 
 **Contenu**
 
-- 204 fiches détaillées : large, mais pas exhaustif. Absents notamment : chimie des sucres et des peptides en détail,
+- 230 fiches détaillées : large, mais pas exhaustif. Absents notamment : chimie des sucres et des peptides en détail,
   organocatalyse, photoredox, activation C–H, la plupart des synthèses d’hétérocycles moins courantes et des
   réactions nommées rares (elles n’ont que leur résumé d’une ligne dans l’index).
 - Les 90 fiches des lots « classiques » (fichiers `data/r10-*.js` à `data/r15-*.js`) ont été ajoutées en trois fois :
@@ -18,6 +18,18 @@
   Kulinkovich, Jacobsen-Katsuki.
 - Quand l’index cite un nom ambigu, le lien pointe vers la fiche la plus proche : « Hantzsch » (rangé avec les
   pyrroles) ouvre les dihydropyridines, « Wolff » ouvre Arndt-Eistert, « Bamford-Stevens » ouvre Shapiro.
+**Packs « Synthèse de cycles » et « Bicycles et tricycles »**
+
+- Ces deux packs (`data/r18-*.js` et `data/r19-*.js`) vont eux aussi au-delà de la fiche de référence : dix de
+  leurs vingt-six fiches n'y ont pas d'entrée propre, et le test les nomme. Les règles de Baldwin sont dans le Mémo.
+- Mécanismes décrits en texte, sans flèches courbes : macrolactonisation (activation), [2+2+2], Dötz, Achmatowicz,
+  cyclisation de polyènes, Heck domino, ROM/RCM tandem, Robinson-Schöpf, cubane. Les cycles catalytiques et les
+  cascades à plusieurs étapes se prêtent mal au dessin flèche par flèche dans ce format.
+- Les schémas de cycloaddition (IMDA, [4+3], norbornène) ne montrent pas l'approche endo ou exo en perspective :
+  elle est décrite dans le texte, comme les autres états de transition de l'application.
+- Confiance « moyenne » pour Conia-ène, MIRC, [2+2+2], Dötz, Achmatowicz, Bergman, oxa-Michael, et pour la plupart
+  des fiches de polycycles (cascades, bicyclo[1.1.1]pentanes, cubane) : conditions très dépendantes du substrat.
+
 **Packs « Protections » et « Composés spiro »**
 
 - Le pack protections (`data/r16-*.js`) complète les 7 fiches existantes : 12 fiches de plus et une table
