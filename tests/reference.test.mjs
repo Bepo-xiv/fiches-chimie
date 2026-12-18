@@ -23,8 +23,11 @@ test('index : toutes les sections de la Liste 1 sont reprises', () => {
 test('index : les liens pointent vers des fiches existantes, et presque toutes les fiches sont atteintes', () => {
   for (const id of LINK_TARGETS) assert.ok(ids.has(id), 'lien vers une fiche inconnue : ' + id);
   const reached = new Set(RX_INDEX.flatMap((s) => s.groups.flatMap((g) => g.items.map((i) => i.card).filter(Boolean))));
-  const orphan = REACTIONS.map((r) => r.id).filter((id) => !reached.has(id));
-  assert.ok(orphan.length <= 6, 'fiches jamais atteintes depuis l’index : ' + orphan.join(', '));
+  // Fiches volontairement absentes de la fiche de référence : le pack « composés spiro » va au-delà du document.
+  const HORS_DOCUMENT = new Set(['spiro-dialkylation', 'spiro-epoxyde', 'spiro-rcm', 'spiro-semipinacol',
+    'spiro-oxindole', 'spiro-michael', 'aza-spiro', 'spiro-prins', 'spiro-heck']);
+  const orphan = REACTIONS.map((r) => r.id).filter((id) => !reached.has(id) && !HORS_DOCUMENT.has(id));
+  assert.deepEqual(orphan, [], 'fiches jamais atteintes depuis l’index');
   assert.equal(linkFor('Claisen (aliphatique et aromatique)', 'E4'), 'claisen-rearr');
   assert.equal(linkFor('Claisen', 'C1'), 'claisen-condensation');
   assert.equal(linkFor('Hofmann', 'E2'), 'hofmann-rearr');

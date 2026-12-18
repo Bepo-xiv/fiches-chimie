@@ -15,6 +15,8 @@ import r12 from './r12-classiques-heterocycles-metaux.js';
 import r13 from './r13-classiques-transpositions-radicaux.js';
 import r14 from './r14-classiques-enolates-organometalliques.js';
 import r15 from './r15-classiques-sigmatropiques-photochimie.js';
+import r16 from './r16-protections-avancees.js';
+import r17 from './r17-spiro.js';
 
 export { GROUPS, CATEGORIES, CONFIDENCE } from './groups.js';
-export const REACTIONS = [...r1, ...r2, ...r3, ...r4, ...r5, ...r6, ...r7, ...r8, ...r9, ...r10, ...r11, ...r12, ...r13, ...r14, ...r15];
+export const REACTIONS = [...r1, ...r2, ...r3, ...r4, ...r5, ...r6, ...r7, ...r8, ...r9, ...r10, ...r11, ...r12, ...r13, ...r14, ...r15, ...r16, ...r17];

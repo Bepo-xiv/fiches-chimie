@@ -1,6 +1,6 @@
 # Fiches de chimie organique
 
-Application de fiches de réactions pour iPad et Apple Pencil : 180 réactions, mécanismes animés flèche par
+Application de fiches de réactions pour iPad et Apple Pencil : 204 réactions, mécanismes animés flèche par
 flèche, révision au Pencil avec correction automatique des flèches, répétition espacée, QCM, oral blanc,
 carte des réactions avec recherche de chemins de synthèse, aide à la rétrosynthèse, comparaison de fiches,
 PDF manuscrits joints et annotés, éditeur de structures et de fiches.
@@ -9,6 +9,12 @@ Deux écrans reprennent la fiche de référence « Réactions et réactifs inorg
 **Réactifs** (230 fiches : ce que fait chaque réactif cité, quand l'utiliser, réactions liées) et **Index**
 (toutes les réactions citées : un nom ouvre la fiche détaillée quand elle existe, sinon un résumé d'une ligne
 donnant ce que fait la réaction, ses réactifs et ses conditions — environ 1 400 résumés).
+
+Deux packs thématiques complètent la base : **Protections et déprotections** (24 fiches au total, dont PMB,
+trityle, esters, benzylidène, dithiane, Alloc, Troc, nosyle, SEM/MEM/BOM, migrations d'acyle et de silyle,
+groupes photolabiles) avec une table d'orthogonalité dans l'écran **Mémo**, et **Composés spiro**
+(12 fiches : spirocétalisation, double alkylation, spiro-époxydes, désaromatisation, RCM, semi-pinacolique,
+spiro-oxindoles, halolactonisation, double Michael, aza-spiro, Prins, Heck désaromatisante).
 
 100 % hors ligne, sans compte ni serveur. Sauvegarde et restauration par fichier.
 

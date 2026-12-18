@@ -23,7 +23,7 @@ claisen@E=claisen-rearr | johnson-claisen=claisen-rearr | ireland-claisen=claise
 curtius=curtius | hofmann@E=hofmann-rearr | isomerisation « zipper » des alcynes=kapa-zipper | diels-alder=diels-alder | regles d'alder=diels-alder
 suzuki-miyaura=suzuki | suzuki=suzuki | heck=heck | sonogashira=sonogashira | stille=stille | negishi=negishi | buchwald-hartwig=buchwald-hartwig | tsuji-trost=tsuji-trost
 metathese cyclisante=rcm | metathese=rcm | mecanisme de chauvin=rcm | croisee@D4=metathese-croisee
-tms@G=silyle | tes@G=silyle | tbs@G=silyle | tips@G=silyle | tbdps@G=silyle | mom@G=thp-mom | thp@G=thp-mom | benzyle@G=benzyle | pmb@G=benzyle
+tms@G=silyle | tes@G=silyle | tbs@G=silyle | tips@G=silyle | tbdps@G=silyle | mom@G=thp-mom | thp@G=thp-mom | benzyle@G=benzyle | pmb@G=pmb | dmb@G=pmb | 2-naphtylmethyle@G=pmb
 boc@G=boc | cbz@G=cbz | fmoc@G=fmoc | acetonide@G=acetal | 1,3-dioxolane@G=acetal | acetal dimethylique@G=acetal | hemiacetals et acetals=acetal
 halogenation radicalaire des alcanes=halogenation-radicalaire | wohl-ziegler=wohl-ziegler | barton-mccombie=barton-mccombie | cyclisations radicalaires=cyclisation-radicalaire
 addition de hbr anti-markovnikov=hbr-radicalaire | addition radicalaire de hbr=hbr-radicalaire | couplage peptidique=amide-coupling | amination reductrice=amination-reductrice
@@ -53,7 +53,16 @@ thiazoles de hantzsch=hantzsch-thiazole | oxazoles de robinson-gabriel=robinson-
 gattermann-koch=gattermann-koch | elimination-addition=benzyne | chichibabin=chichibabin | tiffeneau-demjanov=tiffeneau-demjanov
 wittig [2,3]=wittig-23 | mislow-evans=mislow-evans | overman=overman | meyer-schuster=meyer-schuster | meyer-schuster catalysee=meyer-schuster
 decarboxylation de barton=barton-decarboxylation | barton@A9=barton-decarboxylation | hofmann-loffler-freytag=hlf | norrish i et ii=norrish | norrish=norrish
-paterno-buchi=paterno-buchi | oxetanes par paterno-buchi=paterno-buchi | jacobsen-katsuki=jacobsen-epoxydation | epoxydation de jacobsen=jacobsen-epoxydation
+paterno-buchi=paterno-buchi
+pmb=pmb | trityle@G=trityle | trityle=trityle | dmtr@G=trityle | mem@G=sem-mem | bom@G=sem-mem | sem@G=sem-mem
+acetate@G=ester-alcool | benzoate@G=ester-alcool | pivaloate@G=ester-alcool | chloroacetate@G=ester-alcool | levulinate@G=ester-alcool
+zemplen=ester-alcool | desacetylation de zemplen=ester-alcool | troc@G=troc | alloc@G=alloc
+benzylidene@G=benzylidene | p-methoxybenzylidene@G=benzylidene | 1,3-dithiane@G=dithiane | 1,3-dithiolane@G=dithiane | corey-seebach=dithiane
+esters methylique@G=ester-acide | ethylique@G=ester-acide | tert-butylique@G=ester-acide | benzylique@G=ester-acide | allylique@G=ester-acide
+nosyle@G=nosyle | synthese d'amines de fukuyama=nosyle | migration de groupes silyle et acyle=acyl-migration
+groupes photolabiles=photolabile | groupes protecteurs photolabiles=photolabile
+spirocetalisation=spirocetalisation | desaromatisation oxydante des phenols=spiro-desaromatisation | halolactonisation=spirolactonisation
+sn1=sn1 | sn2=sn2 | tosylation / mesylation / triflation puis deplacement=tosylation | sulfonamide@H1=sulfonamide | oxetanes par paterno-buchi=paterno-buchi | jacobsen-katsuki=jacobsen-epoxydation | epoxydation de jacobsen=jacobsen-epoxydation
 `;
 
 /** Clé de comparaison d'un nom de réaction. */

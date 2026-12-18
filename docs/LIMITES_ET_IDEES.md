@@ -4,7 +4,7 @@
 
 **Contenu**
 
-- 180 fiches détaillées : large, mais pas exhaustif. Absents notamment : chimie des sucres et des peptides en détail,
+- 204 fiches détaillées : large, mais pas exhaustif. Absents notamment : chimie des sucres et des peptides en détail,
   organocatalyse, photoredox, activation C–H, la plupart des synthèses d’hétérocycles moins courantes et des
   réactions nommées rares (elles n’ont que leur résumé d’une ligne dans l’index).
 - Les 90 fiches des lots « classiques » (fichiers `data/r10-*.js` à `data/r15-*.js`) ont été ajoutées en trois fois :
@@ -18,6 +18,20 @@
   Kulinkovich, Jacobsen-Katsuki.
 - Quand l’index cite un nom ambigu, le lien pointe vers la fiche la plus proche : « Hantzsch » (rangé avec les
   pyrroles) ouvre les dihydropyridines, « Wolff » ouvre Arndt-Eistert, « Bamford-Stevens » ouvre Shapiro.
+**Packs « Protections » et « Composés spiro »**
+
+- Le pack protections (`data/r16-*.js`) complète les 7 fiches existantes : 12 fiches de plus et une table
+  d'orthogonalité dans l'écran Mémo. Les clivages sélectifs indiqués (DDQ sur PMB en présence de Bn, ZnBr₂ sur
+  MEM en présence de MOM, DIBAL contre NaBH₃CN sur un benzylidène) sont des règles générales : sur un substrat
+  réel, elles se vérifient au cas par cas.
+- Le pack spiro (`data/r17-*.js`) va au-delà de la fiche de référence : neuf de ses douze fiches n'ont aucune
+  entrée dans le document, et le test `tests/reference.test.mjs` les liste explicitement comme telles.
+- Mécanismes décrits en texte dans ce pack, sans flèches courbes : spiro-RCM, spiro-désaromatisation (étape à
+  l'iode hypervalent), spiro-oxindole (cycloaddition), aza-spiro (cyclisation), spiro-Heck (cycle du palladium).
+- Confiance « basse » pour la Heck désaromatisante : l'étape de terminaison dépend fortement du substrat et les
+  conditions données sont indicatives. Confiance « moyenne » pour benzylidène, SEM/MEM, migrations, photolabiles,
+  Troc, spiro-désaromatisation, spiro-oxindole, aza-spiro, spiro-Prins, spiro-Michael.
+
 - Les fiches sont rédigées de mémoire d'après les connaissances de cours : chacune porte un niveau de confiance
   et une référence **à vérifier**. Les quantités, températures et durées sont des ordres de grandeur typiques,
   pas des protocoles : ne jamais manipuler sans consulter la littérature et les fiches de sécurité.
@@ -31,7 +45,7 @@
 **Fiche de référence (écrans Réactifs et Index)**
 
 - L'index mentionne toutes les réactions citées dans la fiche de référence (environ 1 560 noms distincts), mais seules
-  les 180 réactions de la base ont une fiche détaillée avec schéma et mécanisme. Les autres (environ 1 250) ont un
+  les 180 réactions de la base issues du document ont une fiche détaillée avec schéma et mécanisme. Les autres (environ 1 250) ont un
   résumé d'une ligne — ce que fait la réaction, réactifs et conditions — sans structure dessinée ni mécanisme
   (`data/resumes-*.js`). Un test échoue si une réaction citée n'a ni fiche ni résumé.
 - Ces résumés sont rédigés de mémoire et n'ont pas été relus contre la littérature. Les réactions rares ou anciennes
